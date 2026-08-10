@@ -1,0 +1,490 @@
+# Kodi Media Center language file
+# Addon Name: Find It
+# Addon id: plugin.video.findit
+msgid ""
+msgstr ""
+"Project-Id-Version: Find It\n"
+"Language: en_GB\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgctxt "#30000"
+msgid "Connection"
+msgstr "Connection"
+
+msgctxt "#30001"
+msgid "Manifest URL 1"
+msgstr "Manifest URL 1"
+
+msgctxt "#30201"
+msgid "Manifest URL 2 (optional)"
+msgstr "Manifest URL 2 (optional)"
+
+msgctxt "#30202"
+msgid "Manifest URL 3 (optional)"
+msgstr "Manifest URL 3 (optional)"
+
+msgctxt "#30211"
+msgid "I confirm Manifest 1 only provides streams I am legally authorised to access"
+msgstr "I confirm Manifest 1 only provides streams I am legally authorised to access"
+
+msgctxt "#30212"
+msgid "I confirm Manifest 2 only provides streams I am legally authorised to access"
+msgstr "I confirm Manifest 2 only provides streams I am legally authorised to access"
+
+msgctxt "#30213"
+msgid "I confirm Manifest 3 only provides streams I am legally authorised to access"
+msgstr "I confirm Manifest 3 only provides streams I am legally authorised to access"
+
+msgctxt "#30300"
+msgid "Playback"
+msgstr "Playback"
+
+msgctxt "#30301"
+msgid "When multiple streams are available"
+msgstr "When multiple streams are available"
+
+msgctxt "#30302"
+msgid "Stream sort order"
+msgstr "Stream sort order"
+
+msgctxt "#30310"
+msgid "Show stream list"
+msgstr "Show stream list"
+
+msgctxt "#30311"
+msgid "Automatically play first sorted stream"
+msgstr "Automatically play first sorted stream"
+
+msgctxt "#30312"
+msgid "Manifest order"
+msgstr "Manifest order"
+
+msgctxt "#30313"
+msgid "Highest quality first"
+msgstr "Highest quality first"
+
+msgctxt "#30314"
+msgid "Lowest quality first"
+msgstr "Lowest quality first"
+
+msgctxt "#30315"
+msgid "Name A-Z"
+msgstr "Name A-Z"
+
+msgctxt "#30002"
+msgid "Request timeout (seconds)"
+msgstr "Request timeout (seconds)"
+
+msgctxt "#30003"
+msgid "Use stale cache when offline"
+msgstr "Use stale cache when offline"
+
+msgctxt "#30010"
+msgid "Display"
+msgstr "Display"
+
+msgctxt "#30011"
+msgid "Group lists by provider"
+msgstr "Group lists by provider"
+
+msgctxt "#30012"
+msgid "Show provider prefixes"
+msgstr "Show provider prefixes"
+
+msgctxt "#30013"
+msgid "Show advanced diagnostics"
+msgstr "Show advanced diagnostics"
+
+msgctxt "#30014"
+msgid "Default home view"
+msgstr "Default home view"
+
+msgctxt "#30015"
+msgid "Full navigation"
+msgstr "Full navigation"
+
+msgctxt "#30016"
+msgid "Default item behaviour"
+msgstr "Default item behaviour"
+
+msgctxt "#30017"
+msgid "Open explorer"
+msgstr "Open explorer"
+
+msgctxt "#30018"
+msgid "Open information"
+msgstr "Open information"
+
+msgctxt "#30019"
+msgid "Use Wall view for media lists"
+msgstr "Use Wall view for media lists"
+
+msgctxt "#30020"
+msgid "Cache"
+msgstr "Cache"
+
+msgctxt "#30021"
+msgid "Enable cache"
+msgstr "Enable cache"
+
+msgctxt "#30022"
+msgid "Manifest cache TTL (seconds)"
+msgstr "Manifest cache TTL (seconds)"
+
+msgctxt "#30023"
+msgid "Catalogue cache TTL (seconds)"
+msgstr "Catalogue cache TTL (seconds)"
+
+msgctxt "#30024"
+msgid "Metadata cache TTL (seconds)"
+msgstr "Metadata cache TTL (seconds)"
+
+msgctxt "#30025"
+msgid "Search cache TTL (seconds)"
+msgstr "Search cache TTL (seconds)"
+
+msgctxt "#30026"
+msgid "Clear remote response cache"
+msgstr "Clear remote response cache"
+
+msgctxt "#30027"
+msgid "Wall view ID"
+msgstr "Wall view ID"
+
+msgctxt "#30030"
+msgid "History"
+msgstr "History"
+
+msgctxt "#30031"
+msgid "Save search history"
+msgstr "Save search history"
+
+msgctxt "#30032"
+msgid "Save recently viewed items"
+msgstr "Save recently viewed items"
+
+msgctxt "#30033"
+msgid "Clear search history"
+msgstr "Clear search history"
+
+msgctxt "#30034"
+msgid "Clear recently viewed items"
+msgstr "Clear recently viewed items"
+
+msgctxt "#30040"
+msgid "Debug"
+msgstr "Debug"
+
+msgctxt "#30041"
+msgid "Enable debug logging"
+msgstr "Enable debug logging"
+
+msgctxt "#30100"
+msgid "Discover"
+msgstr "Discover"
+
+msgctxt "#30101"
+msgid "Movies"
+msgstr "Movies"
+
+msgctxt "#30102"
+msgid "TV Shows"
+msgstr "TV Shows"
+
+msgctxt "#30103"
+msgid "Anime"
+msgstr "Anime"
+
+msgctxt "#30104"
+msgid "Search"
+msgstr "Search"
+
+msgctxt "#30105"
+msgid "Lists"
+msgstr "Lists"
+
+msgctxt "#30106"
+msgid "Genres"
+msgstr "Genres"
+
+msgctxt "#30107"
+msgid "Years"
+msgstr "Years"
+
+msgctxt "#30108"
+msgid "Languages"
+msgstr "Languages"
+
+msgctxt "#30109"
+msgid "Providers"
+msgstr "Providers"
+
+msgctxt "#30110"
+msgid "Favourites"
+msgstr "Favourites"
+
+msgctxt "#30111"
+msgid "Recently Viewed"
+msgstr "Recently Viewed"
+
+msgctxt "#30112"
+msgid "Search History"
+msgstr "Search History"
+
+msgctxt "#30113"
+msgid "Manifest Inspector"
+msgstr "Manifest Inspector"
+
+msgctxt "#30114"
+msgid "Raw Manifest"
+msgstr "Raw Manifest"
+
+msgctxt "#30115"
+msgid "Settings"
+msgstr "Settings"
+
+msgctxt "#30116"
+msgid "Featured"
+msgstr "Featured"
+
+msgctxt "#30117"
+msgid "All Catalogues"
+msgstr "All Catalogues"
+
+msgctxt "#30118"
+msgid "Next Page >"
+msgstr "Next Page >"
+
+msgctxt "#30119"
+msgid "Specials"
+msgstr "Specials"
+
+msgctxt "#30120"
+msgid "Information"
+msgstr "Information"
+
+msgctxt "#30121"
+msgid "Trailer"
+msgstr "Trailer"
+
+msgctxt "#30122"
+msgid "Appears In Lists"
+msgstr "Appears In Lists"
+
+msgctxt "#30123"
+msgid "IDs & Sources"
+msgstr "IDs & Sources"
+
+msgctxt "#30124"
+msgid "Raw Metadata"
+msgstr "Raw Metadata"
+
+msgctxt "#30125"
+msgid "Seasons"
+msgstr "Seasons"
+
+msgctxt "#30126"
+msgid "Search Everything"
+msgstr "Search Everything"
+
+msgctxt "#30127"
+msgid "Search Movies"
+msgstr "Search Movies"
+
+msgctxt "#30128"
+msgid "Search TV Shows"
+msgstr "Search TV Shows"
+
+msgctxt "#30129"
+msgid "Search Anime"
+msgstr "Search Anime"
+
+msgctxt "#30130"
+msgid "Play"
+msgstr "Play"
+
+msgctxt "#30131"
+msgid "Choose Stream"
+msgstr "Choose Stream"
+
+msgctxt "#30132"
+msgid "Filter Catalogue"
+msgstr "Filter Catalogue"
+
+msgctxt "#30133"
+msgid "Refresh Catalogue"
+msgstr "Refresh Catalogue"
+
+msgctxt "#30134"
+msgid "Browse Seasons"
+msgstr "Browse Seasons"
+
+msgctxt "#30135"
+msgid "More Options"
+msgstr "More Options"
+
+msgctxt "#30136"
+msgid "Refresh Metadata"
+msgstr "Refresh Metadata"
+
+msgctxt "#30137"
+msgid "Add to Find It Favourites"
+msgstr "Add to Find It Favourites"
+
+msgctxt "#30138"
+msgid "Remove from Find It Favourites"
+msgstr "Remove from Find It Favourites"
+
+msgctxt "#30139"
+msgid "Smart Picks"
+msgstr "Smart Picks"
+
+msgctxt "#30140"
+msgid "Most Recommended"
+msgstr "Most Recommended"
+
+msgctxt "#30141"
+msgid "Seen Everywhere"
+msgstr "Seen Everywhere"
+
+msgctxt "#30142"
+msgid "Catalogue Intersections"
+msgstr "Catalogue Intersections"
+
+msgctxt "#30143"
+msgid "More Like This"
+msgstr "More Like This"
+
+msgctxt "#30144"
+msgid "< Previous Page"
+msgstr "< Previous Page"
+
+msgctxt "#30145"
+msgid "Export Favourites"
+msgstr "Export Favourites"
+
+msgctxt "#30146"
+msgid "Import Favourites"
+msgstr "Import Favourites"
+
+msgctxt "#30147"
+msgid "Rename Catalogue"
+msgstr "Rename Catalogue"
+
+msgctxt "#30148"
+msgid "Reset Catalogue Name"
+msgstr "Reset Catalogue Name"
+
+msgctxt "#30149"
+msgid "Pin Catalogue"
+msgstr "Pin Catalogue"
+
+msgctxt "#30150"
+msgid "Unpin Catalogue"
+msgstr "Unpin Catalogue"
+
+msgctxt "#30151"
+msgid "Cast"
+msgstr "Cast"
+
+msgctxt "#30400"
+msgid "Trakt Watch Progress"
+msgstr "Trakt Watch Progress"
+
+msgctxt "#30401"
+msgid "Trakt client ID"
+msgstr "Trakt client ID"
+
+msgctxt "#30402"
+msgid "Trakt client secret"
+msgstr "Trakt client secret"
+
+msgctxt "#30403"
+msgid "Connect Trakt account"
+msgstr "Connect Trakt account"
+
+msgctxt "#30404"
+msgid "Check Trakt connection"
+msgstr "Check Trakt connection"
+
+msgctxt "#30405"
+msgid "Disconnect Trakt account"
+msgstr "Disconnect Trakt account"
+
+msgctxt "#30406"
+msgid "Scrobble Find It playback progress"
+msgstr "Scrobble Find It playback progress"
+
+msgctxt "#30500"
+msgid "Kodi Library Export"
+msgstr "Kodi Library Export"
+
+msgctxt "#30501"
+msgid "Library export folder (blank uses Find It profile)"
+msgstr "Library export folder (blank uses Find It profile)"
+
+msgctxt "#30502"
+msgid "Download posters, fanart, and episode thumbnails"
+msgstr "Download posters, fanart, and episode thumbnails"
+
+msgctxt "#30503"
+msgid "Scan Kodi video library after export"
+msgstr "Scan Kodi video library after export"
+
+msgctxt "#30510"
+msgid "Export to Kodi Library"
+msgstr "Export to Kodi Library"
+
+msgctxt "#30504"
+msgid "Auto-export Popular and Trending movies"
+msgstr "Auto-export Popular and Trending movies"
+
+msgctxt "#30505"
+msgid "Auto-export Popular and Trending TV shows"
+msgstr "Auto-export Popular and Trending TV shows"
+
+msgctxt "#30506"
+msgid "Titles exported from each catalogue"
+msgstr "Titles exported from each catalogue"
+
+msgctxt "#30507"
+msgid "Automatic export interval (hours)"
+msgstr "Automatic export interval (hours)"
+
+msgctxt "#30508"
+msgid "Run automatic export now"
+msgstr "Run automatic export now"
+
+msgctxt "#30511"
+msgid "Export First X to Kodi Library"
+msgstr "Export First X to Kodi Library"
+
+msgctxt "#30512"
+msgid "Movies exported per catalogue"
+msgstr "Movies exported per catalogue"
+
+msgctxt "#30513"
+msgid "Shows exported per catalogue"
+msgstr "Shows exported per catalogue"
+
+msgctxt "#30514"
+msgid "Maximum episodes per show (0 means all)"
+msgstr "Maximum episodes per show (0 means all)"
+
+msgctxt "#30515"
+msgid "Maximum library storage (GB, 0 means unlimited)"
+msgstr "Maximum library storage (GB, 0 means unlimited)"
+
+msgctxt "#30516"
+msgid "Open Library Manager status"
+msgstr "Open Library Manager status"
+
+msgctxt "#30517"
+msgid "Cancel active library export"
+msgstr "Cancel active library export"
+
+msgctxt "#30518"
+msgid "Prune stale managed automatic exports"
+msgstr "Prune stale managed automatic exports"

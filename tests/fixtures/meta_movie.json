@@ -1,0 +1,19 @@
+{
+  "meta": {
+    "id": "tt0078748",
+    "type": "movie",
+    "name": "Alien",
+    "year": 1979,
+    "description": "A synthetic fixture description.",
+    "runtime": "117 min",
+    "genres": ["Horror", "Science Fiction"],
+    "director": ["Example Director"],
+    "writer": ["Example Writer"],
+    "cast": ["Example Actor", {"name": "Example Actor Two", "character": "Officer"}],
+    "poster": "https://cdn.example.invalid/alien.jpg",
+    "background": "https://cdn.example.invalid/alien-bg.jpg",
+    "imdbRating": "8.5",
+    "ids": {"tmdb": "348"},
+    "trailers": [{"name": "Official Trailer", "ytId": "example123"}]
+  }
+}

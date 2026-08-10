@@ -1,0 +1,16 @@
+{
+  "metas": [
+    {
+      "id": "tt0078748",
+      "type": "movie",
+      "name": "Alien",
+      "year": 1979,
+      "poster": "https://cdn.example.invalid/alien.jpg",
+      "background": "https://cdn.example.invalid/alien-bg.jpg",
+      "description": "A synthetic fixture description.",
+      "genres": ["Horror", "Science Fiction"],
+      "imdbRating": "8.5"
+    },
+    {"id": "broken-no-name", "type": "movie"}
+  ]
+}

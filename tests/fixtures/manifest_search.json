@@ -1,0 +1,22 @@
+{
+  "id": "org.example.search",
+  "name": "Synthetic Search",
+  "version": "1.0.0",
+  "description": "Search-only fixture",
+  "types": ["movie", "series"],
+  "resources": ["catalog", "meta"],
+  "catalogs": [
+    {
+      "type": "movie",
+      "id": "movie.search",
+      "name": "Movie Search",
+      "extra": [{"name": "search", "isRequired": true}]
+    },
+    {
+      "type": "series",
+      "id": "series.search",
+      "name": "Series Search",
+      "extra": [{"name": "search", "isRequired": true}]
+    }
+  ]
+}

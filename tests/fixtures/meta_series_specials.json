@@ -1,0 +1,11 @@
+{
+  "meta": {
+    "id": "example:specials",
+    "type": "series",
+    "name": "Specials Example",
+    "videos": [
+      {"id": "example:specials:0:2", "title": "Bonus Two", "season": 0, "episode": 2},
+      {"id": "example:specials:0:1", "title": "Bonus One", "season": 0, "episode": 1}
+    ]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "id": "org.example.findit",
+  "name": "Synthetic Metadata",
+  "version": "1.0.0",
+  "description": "Safe test data",
+  "types": ["movie"],
+  "resources": ["catalog", "meta"],
+  "catalogs": [
+    {"type": "movie", "id": "example.popular", "name": "Popular Movies"}
+  ]
+}

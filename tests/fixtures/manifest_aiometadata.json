@@ -1,0 +1,38 @@
+{
+  "id": "org.example.aiometadata",
+  "name": "Synthetic AIOMetadata",
+  "version": "2.0.0",
+  "description": "Representative manifest without private configuration",
+  "logo": "https://cdn.example.invalid/logo.png",
+  "background": "https://cdn.example.invalid/background.jpg",
+  "types": ["movie", "series", "anime"],
+  "resources": [
+    "catalog",
+    {"name": "meta", "types": ["movie", "series", "anime"], "idPrefixes": ["tt", "tmdb:"]}
+  ],
+  "catalogs": [
+    {
+      "type": "movie",
+      "id": "tmdb.popular",
+      "name": "Popular Movies",
+      "pageSize": 20,
+      "showInHome": true,
+      "extra": [
+        {"name": "genre", "options": ["Action", "Science Fiction"], "isRequired": false},
+        {"name": "skip", "isRequired": false}
+      ]
+    },
+    {
+      "type": "series",
+      "id": "trakt.search",
+      "name": "Series Search",
+      "extra": [{"name": "search", "isRequired": true}]
+    },
+    {
+      "type": "anime",
+      "id": "mal.seasonal",
+      "name": "Seasonal Anime",
+      "extra": [{"name": "language", "options": ["Japanese", "English"]}]
+    }
+  ]
+}

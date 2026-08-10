@@ -1,0 +1,28 @@
+name: Verify
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test-and-package:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Run tests
+        run: python3 -m unittest discover -s tests -v
+      - name: Build Kodi archive
+        run: python3 tools/build_zip.py
+      - name: Validate archive
+        run: unzip -t dist/plugin.video.findit-*.zip
+      - uses: actions/upload-artifact@v4
+        with:
+          name: plugin.video.findit
+          path: dist/plugin.video.findit-*.zip
+          if-no-files-found: error

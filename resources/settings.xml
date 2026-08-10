@@ -1,0 +1,318 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<settings version="1">
+    <section id="plugin.video.findit">
+        <category id="connection" label="30000">
+            <group id="connection.general">
+                <setting id="manifest_url" type="string" label="30001">
+                    <level>0</level>
+                    <default />
+                    <constraints>
+                        <allowempty>true</allowempty>
+                    </constraints>
+                    <control type="edit" format="string">
+                        <heading>30001</heading>
+                    </control>
+                </setting>
+                <setting id="playback_ack_1" type="boolean" label="30211">
+                    <level>0</level>
+                    <default>false</default>
+                    <control type="toggle" />
+                </setting>
+                <setting id="manifest_url_2" type="string" label="30201">
+                    <level>0</level>
+                    <default />
+                    <constraints>
+                        <allowempty>true</allowempty>
+                    </constraints>
+                    <control type="edit" format="string">
+                        <heading>30201</heading>
+                    </control>
+                </setting>
+                <setting id="playback_ack_2" type="boolean" label="30212">
+                    <level>0</level>
+                    <default>false</default>
+                    <control type="toggle" />
+                </setting>
+                <setting id="manifest_url_3" type="string" label="30202">
+                    <level>0</level>
+                    <default />
+                    <constraints>
+                        <allowempty>true</allowempty>
+                    </constraints>
+                    <control type="edit" format="string">
+                        <heading>30202</heading>
+                    </control>
+                </setting>
+                <setting id="playback_ack_3" type="boolean" label="30213">
+                    <level>0</level>
+                    <default>false</default>
+                    <control type="toggle" />
+                </setting>
+                <setting id="request_timeout" type="integer" label="30002">
+                    <level>1</level>
+                    <default>10</default>
+                    <constraints>
+                        <minimum>1</minimum>
+                        <maximum>60</maximum>
+                    </constraints>
+                    <control type="spinner" format="integer" />
+                </setting>
+                <setting id="offline_cache_fallback" type="boolean" label="30003">
+                    <level>0</level>
+                    <default>true</default>
+                    <control type="toggle" />
+                </setting>
+            </group>
+        </category>
+        <category id="playback" label="30300">
+            <group id="playback.general">
+                <setting id="playback_mode" type="string" label="30301">
+                    <level>0</level>
+                    <default>choose</default>
+                    <constraints>
+                        <options>
+                            <option label="30310">choose</option>
+                            <option label="30311">autoplay</option>
+                        </options>
+                    </constraints>
+                    <control type="list" format="string" />
+                </setting>
+                <setting id="stream_sort_order" type="string" label="30302">
+                    <level>0</level>
+                    <default>manifest</default>
+                    <constraints>
+                        <options>
+                            <option label="30312">manifest</option>
+                            <option label="30313">quality_desc</option>
+                            <option label="30314">quality_asc</option>
+                            <option label="30315">name</option>
+                        </options>
+                    </constraints>
+                    <control type="list" format="string" />
+                </setting>
+            </group>
+        </category>
+        <category id="display" label="30010">
+            <group id="display.general">
+                <setting id="default_home_mode" type="string" label="30014">
+                    <level>1</level>
+                    <default>root</default>
+                    <constraints>
+                        <options>
+                            <option label="30015">root</option>
+                            <option label="30100">discover</option>
+                        </options>
+                    </constraints>
+                    <control type="list" format="string" />
+                </setting>
+                <setting id="group_lists_by_provider" type="boolean" label="30011">
+                    <level>1</level>
+                    <default>false</default>
+                    <control type="toggle" />
+                </setting>
+                <setting id="show_provider_prefixes" type="boolean" label="30012">
+                    <level>1</level>
+                    <default>false</default>
+                    <control type="toggle" />
+                </setting>
+                <setting id="show_advanced_diagnostics" type="boolean" label="30013">
+                    <level>1</level>
+                    <default>false</default>
+                    <control type="toggle" />
+                </setting>
+                <setting id="wall_view_id" type="integer" label="30027">
+                    <level>2</level>
+                    <default>500</default>
+                    <constraints>
+                        <minimum>1</minimum>
+                        <maximum>9999</maximum>
+                    </constraints>
+                    <control type="edit" format="integer" />
+                </setting>
+            </group>
+        </category>
+        <category id="cache" label="30020">
+            <group id="cache.general">
+                <setting id="cache_enabled" type="boolean" label="30021">
+                    <level>0</level>
+                    <default>true</default>
+                    <control type="toggle" />
+                </setting>
+                <setting id="manifest_cache_ttl" type="integer" label="30022">
+                    <level>1</level>
+                    <default>300</default>
+                    <control type="edit" format="integer" />
+                </setting>
+                <setting id="catalog_cache_ttl" type="integer" label="30023">
+                    <level>1</level>
+                    <default>1800</default>
+                    <control type="edit" format="integer" />
+                </setting>
+                <setting id="metadata_cache_ttl" type="integer" label="30024">
+                    <level>1</level>
+                    <default>86400</default>
+                    <control type="edit" format="integer" />
+                </setting>
+                <setting id="search_cache_ttl" type="integer" label="30025">
+                    <level>1</level>
+                    <default>1800</default>
+                    <control type="edit" format="integer" />
+                </setting>
+                <setting id="clear_cache" type="action" label="30026">
+                    <level>0</level>
+                    <data>RunPlugin(plugin://plugin.video.findit/?action=clear_cache)</data>
+                    <control type="button" format="action"><close>true</close></control>
+                </setting>
+            </group>
+        </category>
+        <category id="history" label="30030">
+            <group id="history.general">
+                <setting id="remember_searches" type="boolean" label="30031">
+                    <level>0</level>
+                    <default>true</default>
+                    <control type="toggle" />
+                </setting>
+                <setting id="remember_browsing_history" type="boolean" label="30032">
+                    <level>0</level>
+                    <default>true</default>
+                    <control type="toggle" />
+                </setting>
+                <setting id="clear_search_history" type="action" label="30033">
+                    <level>0</level>
+                    <data>RunPlugin(plugin://plugin.video.findit/?action=search_history_clear)</data>
+                    <control type="button" format="action"><close>true</close></control>
+                </setting>
+                <setting id="clear_recent" type="action" label="30034">
+                    <level>0</level>
+                    <data>RunPlugin(plugin://plugin.video.findit/?action=recent_clear)</data>
+                    <control type="button" format="action"><close>true</close></control>
+                </setting>
+            </group>
+        </category>
+        <category id="trakt" label="30400">
+            <group id="trakt.general">
+                <setting id="trakt_client_id" type="string" label="30401">
+                    <level>0</level>
+                    <default />
+                    <constraints><allowempty>true</allowempty></constraints>
+                    <control type="edit" format="string"><heading>30401</heading></control>
+                </setting>
+                <setting id="trakt_client_secret" type="string" label="30402">
+                    <level>0</level>
+                    <default />
+                    <constraints><allowempty>true</allowempty></constraints>
+                    <control type="edit" format="string"><heading>30402</heading></control>
+                </setting>
+                <setting id="trakt_authorize" type="action" label="30403">
+                    <level>0</level>
+                    <data>RunPlugin(plugin://plugin.video.findit/?action=trakt_authorize)</data>
+                    <control type="button" format="action"><close>true</close></control>
+                </setting>
+                <setting id="trakt_status" type="action" label="30404">
+                    <level>0</level>
+                    <data>RunPlugin(plugin://plugin.video.findit/?action=trakt_status)</data>
+                    <control type="button" format="action"><close>true</close></control>
+                </setting>
+                <setting id="trakt_disconnect" type="action" label="30405">
+                    <level>0</level>
+                    <data>RunPlugin(plugin://plugin.video.findit/?action=trakt_disconnect)</data>
+                    <control type="button" format="action"><close>true</close></control>
+                </setting>
+                <setting id="trakt_scrobble" type="boolean" label="30406">
+                    <level>0</level>
+                    <default>false</default>
+                    <control type="toggle" />
+                </setting>
+            </group>
+        </category>
+        <category id="library" label="30500">
+            <group id="library.general">
+                <setting id="library_path" type="string" label="30501">
+                    <level>1</level>
+                    <default />
+                    <constraints><allowempty>true</allowempty></constraints>
+                    <control type="edit" format="string"><heading>30501</heading></control>
+                </setting>
+                <setting id="library_cache_artwork" type="boolean" label="30502">
+                    <level>0</level>
+                    <default>true</default>
+                    <control type="toggle" />
+                </setting>
+                <setting id="library_scan_after_export" type="boolean" label="30503">
+                    <level>0</level>
+                    <default>false</default>
+                    <control type="toggle" />
+                </setting>
+                <setting id="library_auto_movies" type="boolean" label="30504">
+                    <level>0</level>
+                    <default>true</default>
+                    <control type="toggle" />
+                </setting>
+                <setting id="library_auto_shows" type="boolean" label="30505">
+                    <level>0</level>
+                    <default>true</default>
+                    <control type="toggle" />
+                </setting>
+                <setting id="library_movie_limit" type="integer" label="30512">
+                    <level>0</level>
+                    <default>100</default>
+                    <constraints><minimum>1</minimum><maximum>500</maximum></constraints>
+                    <control type="spinner" format="integer" />
+                </setting>
+                <setting id="library_show_limit" type="integer" label="30513">
+                    <level>0</level>
+                    <default>25</default>
+                    <constraints><minimum>1</minimum><maximum>500</maximum></constraints>
+                    <control type="spinner" format="integer" />
+                </setting>
+                <setting id="library_episode_limit" type="integer" label="30514">
+                    <level>0</level>
+                    <default>100</default>
+                    <constraints><minimum>0</minimum><maximum>2000</maximum></constraints>
+                    <control type="spinner" format="integer" />
+                </setting>
+                <setting id="library_max_storage_gb" type="integer" label="30515">
+                    <level>1</level>
+                    <default>10</default>
+                    <constraints><minimum>0</minimum><maximum>1000</maximum></constraints>
+                    <control type="spinner" format="integer" />
+                </setting>
+                <setting id="library_auto_interval_hours" type="integer" label="30507">
+                    <level>1</level>
+                    <default>24</default>
+                    <constraints><minimum>1</minimum><maximum>168</maximum></constraints>
+                    <control type="spinner" format="integer" />
+                </setting>
+                <setting id="library_auto_run" type="action" label="30508">
+                    <level>0</level>
+                    <data>RunPlugin(plugin://plugin.video.findit/?action=library_auto_export)</data>
+                    <control type="button" format="action"><close>true</close></control>
+                </setting>
+                <setting id="library_manager" type="action" label="30516">
+                    <level>0</level>
+                    <data>RunPlugin(plugin://plugin.video.findit/?action=library_status)</data>
+                    <control type="button" format="action"><close>true</close></control>
+                </setting>
+                <setting id="library_cancel" type="action" label="30517">
+                    <level>0</level>
+                    <data>RunPlugin(plugin://plugin.video.findit/?action=library_cancel)</data>
+                    <control type="button" format="action"><close>true</close></control>
+                </setting>
+                <setting id="library_prune" type="action" label="30518">
+                    <level>1</level>
+                    <data>RunPlugin(plugin://plugin.video.findit/?action=library_prune)</data>
+                    <control type="button" format="action"><close>true</close></control>
+                </setting>
+            </group>
+        </category>
+        <category id="debug" label="30040">
+            <group id="debug.general">
+                <setting id="debug_logging" type="boolean" label="30041">
+                    <level>1</level>
+                    <default>false</default>
+                    <control type="toggle" />
+                </setting>
+            </group>
+        </category>
+    </section>
+</settings>

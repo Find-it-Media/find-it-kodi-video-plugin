@@ -1,0 +1,13 @@
+{
+  "meta": {
+    "id": "tt0944947",
+    "type": "series",
+    "name": "Example Series",
+    "releaseInfo": "2011-2019",
+    "videos": [
+      {"id": "tt0944947:2:2", "title": "Second", "season": 2, "episode": 2, "released": "2012-04-08"},
+      {"id": "tt0944947:1:1", "title": "Pilot", "season": 1, "episode": 1, "released": "2011-04-17"},
+      {"id": "tt0944947:0:1", "title": "Special", "season": 0, "episode": 1}
+    ]
+  }
+}

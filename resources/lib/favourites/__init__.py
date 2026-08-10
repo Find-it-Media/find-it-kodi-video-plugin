@@ -1,0 +1,1 @@
+"""Local favourites behavior."""

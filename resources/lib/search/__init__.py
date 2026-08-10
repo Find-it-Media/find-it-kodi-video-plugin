@@ -1,0 +1,1 @@
+"""Cross-catalogue search behavior."""
