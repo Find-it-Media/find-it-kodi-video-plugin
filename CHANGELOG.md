@@ -3,6 +3,17 @@
 All notable changes to Find It will be documented here once implementation
 begins.
 
+## 1.2.1 - 2026-08-10
+
+- Added clean semantic home feeds that resolve Trending, Popular, Anticipated,
+  Recommended, and New catalogues from configured manifests and return actual
+  media posters rather than catalogue shortcut cards.
+- Added private local Continue Watching progress for Find It playback,
+  independent of Trakt, with automatic removal near completion.
+- Added widget-safe recent and resume routes without management or empty-state
+  items.
+- Expanded the complete regression suite to 75 passing tests.
+
 ## 1.2.0 - 2026-08-10
 
 - Added a Library Manager status view with persistent progress, disk usage,

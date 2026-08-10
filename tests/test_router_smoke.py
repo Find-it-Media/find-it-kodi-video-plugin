@@ -297,6 +297,47 @@ class RouterSmokeTests(unittest.TestCase):
         self.assertIn("action=play", self.information_items[0].path)
         self.assertIn("id=tt1", self.information_items[0].path)
 
+    def test_home_feeds_render_media_without_catalogue_navigation(self):
+        popular = self.dispatch(
+            {"action": "home_feed", "type": "movie", "feed": "popular", "limit": "1"}
+        )
+        self.assertEqual(["Smoke Movie"], [item.label for _, item, _ in popular])
+        self.assertTrue(all("action=metadata" in url for url, _, _ in popular))
+        self.assertNotIn("Next Page >", [item.label for _, item, _ in popular])
+
+        missing = self.dispatch(
+            {"action": "home_feed", "type": "movie", "feed": "trending"}
+        )
+        self.assertEqual([], missing)
+
+    def test_home_recent_omits_clear_and_empty_state_items(self):
+        self.dispatch({"action": "metadata", "type": "movie", "id": "tt1"})
+        recent = self.dispatch({"action": "home_recent", "type": "movie"})
+        self.assertEqual(["Smoke Movie"], [item.label for _, item, _ in recent])
+        self.assertTrue(all("action=metadata" in url for url, _, _ in recent))
+
+    def test_home_continue_uses_private_resume_progress(self):
+        from resources.lib.trakt import PlaybackProgress
+
+        progress = PlaybackProgress(
+            Path(self.temp.name) / "profile" / "playback-progress.json"
+        )
+        progress.update(
+            {
+                "kind": "movie",
+                "media_type": "movie",
+                "upstream_id": "tt1",
+                "source_id": "default",
+                "title": "Smoke Movie",
+            },
+            40,
+            100,
+        )
+        values = self.dispatch({"action": "home_continue", "type": "movie"})
+        self.assertEqual(["Smoke Movie"], [item.label for _, item, _ in values])
+        self.assertEqual("40.0", values[0][1].properties["ResumeTime"])
+        self.assertEqual("100.0", values[0][1].properties["TotalTime"])
+
     def test_media_lists_use_wall_view_and_offer_more_options(self):
         catalog = self.dispatch({"action": "catalog", "type": "movie", "id": "popular", "extras": "{}"})
         movie = next(item for _, item, _ in catalog if item.label == "Smoke Movie")

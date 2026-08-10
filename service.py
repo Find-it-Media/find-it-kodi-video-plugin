@@ -6,7 +6,7 @@ import time
 import xbmc
 
 from resources.lib.kodi.settings import Settings
-from resources.lib.trakt import PendingPlayback, TokenStore, TraktClient
+from resources.lib.trakt import PendingPlayback, PlaybackProgress, TokenStore, TraktClient
 from resources.lib.trakt.storage import JsonStore
 
 
@@ -16,21 +16,30 @@ class FindItPlayer(xbmc.Player):
         self.settings = settings
         self.session = {}
         self.pending = PendingPlayback(settings.profile_path / "pending-playback.json")
+        self.progress = PlaybackProgress(settings.profile_path / "playback-progress.json")
 
-    def _progress(self, ended=False):
+    def _times(self, ended=False):
         if ended:
-            return 100.0
+            return 1.0, 1.0, 100.0
         try:
             total = float(self.getTotalTime())
-            return (float(self.getTime()) / total * 100.0) if total > 0 else 0.0
+            position = float(self.getTime())
+            percent = (position / total * 100.0) if total > 0 else 0.0
+            return position, total, percent
         except (RuntimeError, TypeError, ValueError, ZeroDivisionError):
-            return 0.0
+            return 0.0, 0.0, 0.0
+
+    def _record(self, ended=False):
+        if not self.session:
+            return
+        position, total, _ = self._times(ended)
+        self.progress.update(self.session, position, total, completed=ended)
 
     def _send(self, action, ended=False):
         if not self.session or not self.settings.trakt_scrobble:
             return
         session = dict(self.session)
-        progress = self._progress(ended)
+        _, _, progress = self._times(ended)
 
         def worker():
             try:
@@ -48,19 +57,24 @@ class FindItPlayer(xbmc.Player):
 
     def onAVStarted(self):
         self.session = self.pending.consume()
+        self._record()
         self._send("start")
 
     def onPlayBackPaused(self):
+        self._record()
         self._send("pause")
 
     def onPlayBackResumed(self):
+        self._record()
         self._send("start")
 
     def onPlayBackStopped(self):
+        self._record()
         self._send("stop")
         self.session = {}
 
     def onPlayBackEnded(self):
+        self._record(ended=True)
         self._send("stop", ended=True)
         self.session = {}
 

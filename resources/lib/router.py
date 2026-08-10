@@ -60,6 +60,9 @@ class Router:
             routes = {
                 "root": self.root,
                 "discover": self.discover,
+                "home_feed": self.home_feed,
+                "home_continue": self.home_continue,
+                "home_recent": self.home_recent,
                 "media_root": self.media_root,
                 "all_catalogs": self.all_catalogs,
                 "catalog": self.catalog,
@@ -537,6 +540,183 @@ class Router:
             self._add_catalog(catalog)
         if not self.directory.count:
             self.directory.message("No featured catalogues are available.")
+        self.directory.finish()
+
+    def home_feed(self) -> None:
+        """Render one semantic manifest catalogue as a clean home-screen feed."""
+        from .kodi.listitems import preview_item
+        from .models.catalog import CatalogRequest
+
+        result = self._load_manifest()
+        media_type = self.params.get("type", "movie")
+        feed = self.params.get("feed", "trending").casefold()
+        terms = {
+            "trending": ("trending", "trend"),
+            "popular": ("popular", "most watched"),
+            "anticipated": ("anticipated", "upcoming"),
+            "recommendations": ("recommendation", "recommended", "for you"),
+            "new": ("new release", "newly", "latest"),
+        }.get(feed, (feed,))
+        category_aliases = {
+            "anticipated": {"upcoming"},
+            "recommendations": {"recommended"},
+            "new": {"new"},
+        }
+        categories = {feed} | category_aliases.get(feed, set())
+        candidates = self.registry.order_catalogs(
+            item for item in result.manifest.catalogs if item.type == media_type
+        )
+
+        def usable(catalog):
+            return all(extra.default for extra in catalog.required_extras)
+
+        catalog = next(
+            (item for item in candidates if usable(item) and item.category in categories),
+            None,
+        )
+        if catalog is None:
+            catalog = next(
+                (
+                    item
+                    for item in candidates
+                    if usable(item)
+                    and any(
+                        term in "{} {}".format(item.id, item.name).casefold()
+                        for term in terms
+                    )
+                ),
+                None,
+            )
+        self.directory.content("tvshows" if media_type in {"series", "anime"} else "movies")
+        if catalog is None:
+            self.directory.finish()
+            return
+
+        extras = {
+            extra.name: extra.default
+            for extra in catalog.required_extras
+            if extra.default
+        }
+        response = self.catalog_client.fetch(
+            CatalogRequest(catalog.type, catalog.id, extras, catalog.source_id)
+        )
+        limit = max(1, min(50, int(self.params.get("limit", "30") or 30)))
+        for preview in response.items[:limit]:
+            self.directory.add(
+                self._url(
+                    "metadata",
+                    type=preview.type,
+                    id=preview.id,
+                    source=catalog.source_id,
+                    return_to_parent=1,
+                ),
+                preview_item(preview),
+                True,
+                self._media_context(
+                    preview.type,
+                    preview.id,
+                    preview.genres,
+                    catalog.source_id,
+                ),
+            )
+        self.directory.finish()
+
+    def home_recent(self) -> None:
+        """Render recent media without management rows or empty-state cards."""
+        from .kodi.listitems import apply_video_info, folder_item
+
+        media_type = self.params.get("type", "")
+        entries = self.media_repository.recent(media_type)
+        self.directory.content(
+            "tvshows" if media_type in {"series", "anime"} else "movies" if media_type == "movie" else "videos"
+        )
+        limit = max(1, min(50, int(self.params.get("limit", "30") or 30)))
+        for entry in entries[:limit]:
+            item = folder_item(entry["title"])
+            apply_video_info(
+                item,
+                {
+                    "title": entry["title"],
+                    "mediatype": "tvshow" if entry["media_type"] in {"series", "anime"} else "movie",
+                },
+            )
+            if entry["poster"]:
+                item.setArt({"poster": entry["poster"], "thumb": entry["poster"]})
+            self.directory.add(
+                self._url(
+                    "metadata",
+                    type=entry["media_type"],
+                    id=entry["upstream_id"],
+                    source=entry["source_id"],
+                    return_to_parent=1,
+                ),
+                item,
+                True,
+                self._media_context(
+                    entry["media_type"],
+                    entry["upstream_id"],
+                    source_id=entry["source_id"],
+                ),
+            )
+        self.directory.finish()
+
+    def home_continue(self) -> None:
+        """Render resumable Find It playback with Kodi-native progress values."""
+        from .kodi.listitems import apply_video_info, folder_item
+        from .trakt import PlaybackProgress
+
+        media_type = self.params.get("type", "")
+        limit = max(1, min(50, int(self.params.get("limit", "30") or 30)))
+        entries = PlaybackProgress(
+            self.settings.profile_path / "playback-progress.json"
+        ).list(media_type, limit)
+        self.directory.content(
+            "tvshows" if media_type in {"series", "anime"} else "movies" if media_type == "movie" else "videos"
+        )
+        for entry in entries:
+            if entry.get("kind") == "episode":
+                label = "{} S{:02d}E{:02d}".format(
+                    entry.get("title") or entry.get("show_title") or "Episode",
+                    int(entry.get("season") or 0),
+                    int(entry.get("episode") or 0),
+                )
+                target = self._url(
+                    "episode",
+                    type=entry.get("media_type") or "series",
+                    id=entry.get("upstream_id") or "",
+                    source=entry.get("source_id") or "default",
+                    season=int(entry.get("season") or 0),
+                    value=int(entry.get("episode") or 0),
+                )
+            else:
+                label = entry.get("title") or "Movie"
+                target = self._url(
+                    "metadata",
+                    type="movie",
+                    id=entry.get("upstream_id") or "",
+                    source=entry.get("source_id") or "default",
+                    return_to_parent=1,
+                )
+            artwork = {
+                key: value
+                for key, value in {
+                    "poster": entry.get("poster"),
+                    "thumb": entry.get("poster"),
+                    "fanart": entry.get("fanart"),
+                }.items()
+                if value
+            }
+            item = folder_item(label, artwork or None)
+            apply_video_info(
+                item,
+                {
+                    "title": label,
+                    "mediatype": "tvshow" if entry.get("media_type") in {"series", "anime"} else "movie",
+                },
+            )
+            item.setProperty("ResumeTime", str(float(entry.get("position") or 0.0)))
+            item.setProperty("TotalTime", str(float(entry.get("total") or 0.0)))
+            self.directory.add(target, item, True)
         self.directory.finish()
 
     def all_catalogs(self) -> None:
@@ -1856,22 +2036,24 @@ class Router:
         """Write a short-lived handoff for the background playback monitor."""
         import xbmc
 
-        from .trakt import PendingPlayback, TokenStore
+        from .trakt import PendingPlayback
 
         pending = PendingPlayback(self.settings.profile_path / "pending-playback.json")
         pending.clear()
-        store = TokenStore(self.settings.profile_path / "trakt-token.json")
-        if not self.settings.trakt_scrobble or not store.is_connected():
-            return
         original = dict(self.params)
         try:
             if media_type == "movie":
                 item = self._fetch_metadata()
                 session = {
                     "kind": "movie",
+                    "media_type": "movie",
+                    "upstream_id": item.upstream_id,
+                    "source_id": item.source_id,
                     "title": item.title,
                     "year": item.year,
                     "ids": item.ids,
+                    "poster": item.artwork.poster,
+                    "fanart": item.artwork.background,
                 }
             else:
                 show_id = self.params.get("show_id") or video_id.split(":", 1)[0]
@@ -1879,11 +2061,17 @@ class Router:
                 item = self._fetch_metadata()
                 session = {
                     "kind": "episode",
+                    "media_type": media_type,
+                    "upstream_id": item.upstream_id,
+                    "source_id": item.source_id,
+                    "title": item.title,
                     "show_title": item.title,
                     "show_year": item.year,
                     "show_ids": item.ids,
                     "season": int(original.get("season") or 0),
                     "episode": int(original.get("episode") or original.get("value") or 0),
+                    "poster": item.artwork.poster,
+                    "fanart": item.artwork.background,
                 }
             pending.write(session)
         except Exception as exc:
