@@ -28,7 +28,7 @@ class TraktClient:
         headers = {
             "Accept": "application/json",
             "Content-Type": "application/json",
-            "User-Agent": "Find-It/1.2.0",
+            "User-Agent": "Find-It/1.2.1",
             "trakt-api-key": self.client_id,
             "trakt-api-version": API_VERSION,
         }

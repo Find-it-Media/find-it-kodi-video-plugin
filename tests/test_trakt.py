@@ -5,7 +5,7 @@ import unittest
 from pathlib import Path
 
 from resources.lib.trakt.client import scrobble_payload
-from resources.lib.trakt.storage import PendingPlayback, TokenStore
+from resources.lib.trakt.storage import PendingPlayback, PlaybackProgress, TokenStore
 
 
 class TraktTests(unittest.TestCase):
@@ -39,6 +39,24 @@ class TraktTests(unittest.TestCase):
             pending.write({"kind": "movie"})
             self.assertEqual("movie", pending.consume()["kind"])
             self.assertEqual({}, pending.consume())
+
+    def test_local_playback_progress_keeps_only_resumable_items(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            progress = PlaybackProgress(Path(temporary) / "progress.json")
+            movie = {
+                "kind": "movie",
+                "media_type": "movie",
+                "upstream_id": "tt1",
+                "title": "Smoke Movie",
+            }
+            progress.update(movie, 10, 100)
+            self.assertEqual([], progress.list())
+            progress.update(movie, 40, 100)
+            self.assertEqual(40.0, progress.list("movie")[0]["progress"])
+            progress.update(movie, 5, 100)
+            self.assertEqual(40.0, progress.list("movie")[0]["progress"])
+            progress.update(movie, 95, 100)
+            self.assertEqual([], progress.list())
 
 
 if __name__ == "__main__":

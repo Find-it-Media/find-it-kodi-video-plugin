@@ -5,7 +5,7 @@ Stremio-compatible manifest. AIOMetadata is the primary supported backend, but
 the implementation does not hard-code providers, catalogues, media types, or
 filters.
 
-Version 1.2.0 implements metadata discovery plus optional, explicitly enabled
+Version 1.2.1 implements metadata discovery plus optional, explicitly enabled
 Stremio stream playback.
 
 ## Features
@@ -21,10 +21,11 @@ Stremio stream playback.
   numerically ordered episodes.
 - Wall view by default for movie, show, season, episode, search, favourite, and
   recent-item grids, plus every navigation and utility folder in the add-on.
-- Find It-branded artwork for dynamically discovered genres, including a
-  branded fallback for genre names introduced by future manifests.
-- Branded artwork for primary navigation, search, lists, years, languages,
-  providers, favourites, history, diagnostics, settings, and Smart Picks.
+- Skin-matched obsidian/crimson artwork for dynamically discovered genres,
+  including a branded fallback for names introduced by future manifests.
+- Deterministic skin-matched artwork for primary navigation, search, lists,
+  years, languages, providers, favourites, history, diagnostics, settings, and
+  Smart Picks, generated from one original reusable background source.
 - Local Smart Picks built from browsing knowledge: Most Recommended, Seen
   Everywhere, and ranked catalogue intersections without extra network calls.
 - Cross-manifest metadata fallback for titles originating in catalogue-only
@@ -70,7 +71,7 @@ Build the installable archive:
 python3 tools/build_zip.py
 ```
 
-The result is `dist/plugin.video.findit-1.2.0.zip`. In Kodi:
+The result is `dist/plugin.video.findit-1.2.1.zip`. In Kodi:
 
 1. Enable installation from unknown sources if required.
 2. Choose **Add-ons → Install from zip file**.
@@ -220,7 +221,7 @@ release guidance lives in [docs/CONFIGURATION.md](docs/CONFIGURATION.md),
 ```bash
 python3 -m unittest discover -s tests -v
 python3 tools/build_zip.py
-unzip -t dist/plugin.video.findit-1.2.0.zip
+unzip -t dist/plugin.video.findit-1.2.1.zip
 ```
 
 The suite includes a synthetic HTTP Stremio service and fake Kodi APIs for an
@@ -259,13 +260,11 @@ access the streams it provides.
 - **No Kodi-playable streams:** direct URLs and YouTube IDs are supported.
   Torrent hashes and external webpages are intentionally ignored.
 
-## Project documentation
+## Project records
 
-- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) explains system boundaries.
-- [docs/CONFIGURATION.md](docs/CONFIGURATION.md) explains settings and data paths.
-- [docs/DEVELOPMENT.md](docs/DEVELOPMENT.md) documents the contributor workflow.
-- [docs/DECISIONS.md](docs/DECISIONS.md) records major technical decisions.
-- [docs/RELEASING.md](docs/RELEASING.md) contains the release checklist.
+- [PLAN.md](PLAN.md) is the original product and technical specification.
+- [TASKS.md](TASKS.md) records implementation and acceptance status.
+- [docs/DECISIONS.md](docs/DECISIONS.md) records plan adaptations.
 - [CHANGELOG.md](CHANGELOG.md) contains release changes.
 
 ## License
