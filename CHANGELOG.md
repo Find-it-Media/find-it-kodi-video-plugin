@@ -3,6 +3,12 @@
 All notable changes to Find It will be documented here once implementation
 begins.
 
+## 1.2.2 - 2026-08-12
+
+- Replaced the remaining blue/orange legacy add-on icon and fanart with the
+  flat crimson mark and obsidian cinematic hero used by the Find It skin.
+- Removed unused legacy AI artwork atlases from the source tree.
+
 ## 1.2.1 - 2026-08-10
 
 - Rebuilt all navigation and genre artwork around one original obsidian and
