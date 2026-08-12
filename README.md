@@ -21,10 +21,11 @@ Stremio stream playback.
   numerically ordered episodes.
 - Wall view by default for movie, show, season, episode, search, favourite, and
   recent-item grids, plus every navigation and utility folder in the add-on.
-- Find It-branded artwork for dynamically discovered genres, including a
-  branded fallback for genre names introduced by future manifests.
-- Branded artwork for primary navigation, search, lists, years, languages,
-  providers, favourites, history, diagnostics, settings, and Smart Picks.
+- Skin-matched obsidian/crimson artwork for dynamically discovered genres,
+  including a branded fallback for names introduced by future manifests.
+- Deterministic skin-matched artwork for primary navigation, search, lists,
+  years, languages, providers, favourites, history, diagnostics, settings, and
+  Smart Picks, generated from one original reusable background source.
 - Local Smart Picks built from browsing knowledge: Most Recommended, Seen
   Everywhere, and ranked catalogue intersections without extra network calls.
 - Cross-manifest metadata fallback for titles originating in catalogue-only

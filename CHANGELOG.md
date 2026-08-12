@@ -5,6 +5,9 @@ begins.
 
 ## 1.2.1 - 2026-08-10
 
+- Rebuilt all navigation and genre artwork around one original obsidian and
+  crimson visual system matching the Find It skin, replacing the older mixed
+  blue/gold AI-poster formatting with deterministic glyph and label rendering.
 - Added clean semantic home feeds that resolve Trending, Popular, Anticipated,
   Recommended, and New catalogues from configured manifests and return actual
   media posters rather than catalogue shortcut cards.
