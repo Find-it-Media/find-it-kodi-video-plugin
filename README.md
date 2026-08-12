@@ -11,7 +11,8 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Find-it-Media/find-it-kodi-video-plugin/releases/latest">Download latest release</a>
+  <a href="https://github.com/Find-it-Media/find-it-kodi-repository/raw/refs/heads/main/repository.findit/repository.findit-1.0.0.zip"><strong>Install the Find It repository</strong></a>
+  · <a href="https://github.com/Find-it-Media/find-it-kodi-video-plugin/releases/latest">Direct add-on ZIP</a>
   · <a href="docs/CONFIGURATION.md">Configuration</a>
   · <a href="SECURITY.md">Security</a>
   · <a href="https://github.com/Find-it-Media/find-it-kodi-video-plugin/issues">Get help</a>
@@ -56,7 +57,8 @@ Install the Find It repository ZIP once, then install **Find It** from that
 repository. Kodi can subsequently discover new versions of both the video
 add-on and optional skin.
 
-Repository: <https://github.com/Find-it-Media/find-it-kodi-repository>
+**[Download the Find It Repository ZIP](https://github.com/Find-it-Media/find-it-kodi-repository/raw/refs/heads/main/repository.findit/repository.findit-1.0.0.zip)**
+· [View its source and verification details](https://github.com/Find-it-Media/find-it-kodi-repository)
 
 ### Direct ZIP
 
