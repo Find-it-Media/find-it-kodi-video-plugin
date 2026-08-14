@@ -31,6 +31,17 @@
       "verified_version": "2.1.5",
       "source_url": "https://github.com/latts9923/service.tvtunes",
       "upstream_repository": "https://holybid.com/kodi/lattsrepo/master/omega/"
+    },
+    {
+      "addon_id": "plugin.video.tidb",
+      "name": "TheIntroDB",
+      "kind": "playback",
+      "summary": "Skip intro, recap, credits, and preview segments when playback exposes a TMDb or IMDb ID.",
+      "install_source": "findit_mirror",
+      "verified_kodi": "21",
+      "verified_version": "1.8.0",
+      "source_url": "https://github.com/TheIntroDB/kodi-addon",
+      "upstream_repository": "https://theintrodb.github.io/kodi-addon/"
     }
   ]
 }

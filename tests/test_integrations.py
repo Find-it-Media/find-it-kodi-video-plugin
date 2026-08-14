@@ -14,12 +14,13 @@ class IntegrationTests(unittest.TestCase):
     def test_catalogue_has_expected_provenance(self):
         integrations = {item.addon_id: item for item in load_integrations()}
         self.assertEqual(
-            {"pvr.iptvsimple", "script.trakt", "service.tvtunes"},
+            {"pvr.iptvsimple", "script.trakt", "service.tvtunes", "plugin.video.tidb"},
             set(integrations),
         )
         self.assertEqual("kodi_official", integrations["pvr.iptvsimple"].install_source)
         self.assertEqual("kodi_official", integrations["script.trakt"].install_source)
         self.assertEqual("findit_mirror", integrations["service.tvtunes"].install_source)
+        self.assertEqual("findit_mirror", integrations["plugin.video.tidb"].install_source)
         for integration in integrations.values():
             self.assertEqual("21", integration.verified_kodi)
             self.assertTrue(integration.source_url.startswith("https://"))

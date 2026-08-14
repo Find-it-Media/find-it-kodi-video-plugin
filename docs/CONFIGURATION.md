@@ -35,6 +35,16 @@ The built-in integration below is retained for compatibility and is labelled
 legacy. Leave it disabled when the official Trakt service is active to avoid
 duplicate scrobbles.
 
+## TheIntroDB playback skipping
+
+Open **Settings → Integrations → Install or configure TheIntroDB** to add its
+optional playback service. It can show a skip button or auto-skip intros,
+recaps, credits, and previews, but only when Kodi exposes a TMDb or IMDb ID;
+episodes also need season and episode numbers. Its API key, skip behaviour,
+submission feature, and usage reporting are controlled in TheIntroDB's own
+settings. Upstream enables anonymous usage reporting by default; turn off
+**Anonymous usage reporting** there if you do not want those analytics sent.
+
 Trakt integration is opt-in and limited to playback progress. Supply credentials
 for your own Trakt API application, complete device authorization, and then
 enable scrobbling. The resulting OAuth token is stored in the Kodi profile and
