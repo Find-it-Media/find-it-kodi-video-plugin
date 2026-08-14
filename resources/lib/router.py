@@ -14,7 +14,7 @@ class Router:
     RESERVED_PARAMS = {
         "action", "type", "id", "force", "extras", "season", "q", "value",
         "provider", "person", "history_id", "page_size", "mode", "minimum", "left_source", "left_key",
-        "right_source", "right_key", "show_id", "show_imdb", "episode", "limit", "auto",
+        "right_source", "right_key", "show_id", "show_imdb", "episode", "limit", "auto", "addon_id",
     }
 
     def __init__(self):
@@ -115,6 +115,8 @@ class Router:
                 "trakt_authorize": self.trakt_authorize,
                 "trakt_status": self.trakt_status,
                 "trakt_disconnect": self.trakt_disconnect,
+                "integrations": self.integrations,
+                "integration_action": self.integration_action,
                 "trailer": self.trailer,
                 "play": self.play,
             }
@@ -514,6 +516,49 @@ class Router:
             self._url("smart"),
             artwork=navigation_artwork("Smart Picks"),
         )
+        self.directory.folder(
+            self._label("Integrations"),
+            self._url("integrations"),
+            artwork=navigation_artwork("Settings"),
+        )
+        self.directory.finish()
+
+    def integrations(self) -> None:
+        from .integrations import installed_version, is_enabled, load_integrations
+        from .kodi.navigationart import navigation_artwork
+
+        self.directory.message(
+            "Optional add-ons stay under their original maintainers and update channels."
+        )
+        for integration in load_integrations():
+            version = installed_version(integration.addon_id)
+            if version and is_enabled(integration.addon_id):
+                status = "Installed {} — Configure".format(version)
+            elif version:
+                status = "Installed {} — Enable".format(version)
+            else:
+                status = "Install"
+            self.directory.folder(
+                "{}  ·  {}".format(integration.name, status),
+                self._url("integration_action", addon_id=integration.addon_id),
+                artwork=navigation_artwork("Settings"),
+            )
+        self.directory.finish()
+
+    def integration_action(self) -> None:
+        from .integrations import find_integration, install_or_configure
+        from .kodi import dialogs
+
+        addon_id = self.params.get("addon_id", "")
+        try:
+            integration = find_integration(addon_id)
+        except KeyError as exc:
+            raise FindItError("Unknown integration add-on.") from exc
+        result = install_or_configure(integration.addon_id)
+        if result == "install":
+            dialogs.notification(
+                "Kodi is installing {}. Open it again here to configure it.".format(integration.name)
+            )
         self.directory.finish()
 
     def media_root(self) -> None:
