@@ -520,7 +520,9 @@ class Router:
         from .discovery.roots import build_media_root
         from .kodi.navigationart import navigation_artwork
 
-        result = self._load_manifest()
+        result = self._manifest_or_setup()
+        if result is None:
+            return
         media_type = self.params.get("type", "")
         for node in build_media_root(result.manifest, media_type):
             self.directory.folder(
@@ -533,7 +535,9 @@ class Router:
     def discover(self) -> None:
         from .discovery.catalogviews import discover_catalogs
 
-        result = self._load_manifest()
+        result = self._manifest_or_setup()
+        if result is None:
+            return
         media_type = self.params.get("type", "")
         catalogs = [item for item in result.manifest.catalogs if not media_type or item.type == media_type]
         for catalog in self.registry.order_catalogs(discover_catalogs(catalogs)):
@@ -547,8 +551,16 @@ class Router:
         from .kodi.listitems import preview_item
         from .models.catalog import CatalogRequest
 
-        result = self._load_manifest()
         media_type = self.params.get("type", "movie")
+        self.directory.content("tvshows" if media_type in {"series", "anime"} else "movies")
+        # Home widgets run concurrently as soon as the skin loads. A fresh
+        # profile has no manifest yet, so complete those directory requests
+        # successfully and quietly instead of producing one Kodi error/dialog
+        # per shelf. The add-on root remains the intentional setup entry point.
+        if not self.settings.manifest_urls:
+            self.directory.finish()
+            return
+        result = self._load_manifest()
         feed = self.params.get("feed", "trending").casefold()
         terms = {
             "trending": ("trending", "trend"),
@@ -587,7 +599,6 @@ class Router:
                 ),
                 None,
             )
-        self.directory.content("tvshows" if media_type in {"series", "anime"} else "movies")
         if catalog is None:
             self.directory.finish()
             return
@@ -1055,6 +1066,12 @@ class Router:
     def _virtual_filter(self, kind: str) -> None:
         from .discovery.filters import genre_options, language_options, matching_extra, year_options
 
+        # These routes are also used as always-on skin widgets. Before setup,
+        # return an intentional empty directory instead of surfacing a modal
+        # configuration error for each shelf.
+        if not self.settings.manifest_urls:
+            self.directory.finish()
+            return
         result = self._load_manifest()
         media_type = self.params.get("type", "")
         catalogs = [item for item in result.manifest.catalogs if not media_type or item.type == media_type]
@@ -1135,6 +1152,9 @@ class Router:
         from .discovery.grouping import group_by_provider
         from .kodi.navigationart import navigation_artwork
 
+        if not self.settings.manifest_urls:
+            self.directory.finish()
+            return
         result = self._load_manifest()
         selected = self.params.get("provider", "")
         groups = group_by_provider(self.registry.order_catalogs(result.manifest.catalogs))

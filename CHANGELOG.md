@@ -3,6 +3,30 @@
 All notable changes to Find It will be documented here once implementation
 begins.
 
+## 1.2.5 - 2026-08-14
+
+- Made all always-on skin shelves return quiet empty directories before a
+  manifest is configured, including genre and provider shelves.
+- Serialized first-run SQLite migrations across Kodi's concurrent widget
+  processes and added a concurrent-open regression test.
+
+## 1.2.4 - 2026-08-14
+
+- Added opt-in background metadata enrichment for at most 100 recent, saved,
+  or recently cached titles per run, with bounded scheduling, cancellation,
+  isolated failures, and restart-safe state.
+- Added a forward-only schema v4 migration and enrichment scheduling,
+  cancellation, failure-isolation, and restart tests.
+
+## 1.2.3 - 2026-08-14
+
+- Made unconfigured home-shelf requests complete successfully and quietly, so
+  a fresh skin profile no longer floods Kodi's log with failed widget paths.
+- Made Movies/Shows roots and Discover return the normal in-add-on setup view
+  when no manifest is configured.
+- Declared Kodi 21 (Omega) as the supported and release-tested runtime.
+- Added a core-to-public functional export integrity manifest and CI check.
+
 ## 1.2.2 - 2026-08-12
 
 - Replaced the remaining blue/orange legacy add-on icon and fanart with the

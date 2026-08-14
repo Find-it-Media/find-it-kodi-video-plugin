@@ -488,3 +488,23 @@ msgstr "Cancel active library export"
 msgctxt "#30518"
 msgid "Prune stale managed automatic exports"
 msgstr "Prune stale managed automatic exports"
+
+msgctxt "#30600"
+msgid "Metadata Enrichment"
+msgstr "Metadata Enrichment"
+
+msgctxt "#30601"
+msgid "Enrich recent cached titles in the background"
+msgstr "Enrich recent cached titles in the background"
+
+msgctxt "#30602"
+msgid "Maximum titles per enrichment run"
+msgstr "Maximum titles per enrichment run"
+
+msgctxt "#30603"
+msgid "Only include titles seen within this many days"
+msgstr "Only include titles seen within this many days"
+
+msgctxt "#30604"
+msgid "Enrichment interval (hours)"
+msgstr "Enrichment interval (hours)"

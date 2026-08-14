@@ -169,6 +169,22 @@ class Settings:
         return min(168, max(1, self.integer("library_auto_interval_hours", 24)))
 
     @property
+    def metadata_enrichment(self) -> bool:
+        return self.boolean("metadata_enrichment", False)
+
+    @property
+    def enrichment_limit(self) -> int:
+        return min(100, max(1, self.integer("enrichment_limit", 20)))
+
+    @property
+    def enrichment_recent_days(self) -> int:
+        return min(90, max(1, self.integer("enrichment_recent_days", 14)))
+
+    @property
+    def enrichment_interval_hours(self) -> int:
+        return min(168, max(1, self.integer("enrichment_interval_hours", 24)))
+
+    @property
     def policy(self) -> CachePolicy:
         return CachePolicy(
             enabled=self.boolean("cache_enabled", True),
