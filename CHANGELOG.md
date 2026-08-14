@@ -3,6 +3,15 @@
 All notable changes to Find It will be documented here once implementation
 begins.
 
+## 1.3.0 - 2026-08-14
+
+- Added a curated integrations hub with safe install/configure handoffs for
+  IPTV Simple Client, Kodi's official Trakt service, and TVTunes.
+- Made official Trakt the recommended scrobbler while retaining Find It's
+  disabled-by-default built-in client as a clearly labelled legacy option.
+- Added a versioned, tested integration catalogue with source, Kodi version,
+  upstream version, and distribution provenance for every recommendation.
+
 ## 1.2.5 - 2026-08-14
 
 - Made all always-on skin shelves return quiet empty directories before a

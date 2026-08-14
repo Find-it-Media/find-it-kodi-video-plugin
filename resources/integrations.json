@@ -1,0 +1,36 @@
+{
+  "schema": 1,
+  "integrations": [
+    {
+      "addon_id": "pvr.iptvsimple",
+      "name": "IPTV Simple Client",
+      "kind": "pvr",
+      "summary": "Live TV, radio, M3U playlists, XMLTV guide data, catch-up and timeshift.",
+      "install_source": "kodi_official",
+      "verified_kodi": "21",
+      "verified_version": "21.11.0",
+      "source_url": "https://github.com/kodi-pvr/pvr.iptvsimple"
+    },
+    {
+      "addon_id": "script.trakt",
+      "name": "Trakt",
+      "kind": "tracking",
+      "summary": "Official Kodi scrobbling and watched-state synchronisation for movies and episodes.",
+      "install_source": "kodi_official",
+      "verified_kodi": "21",
+      "verified_version": "3.9.0",
+      "source_url": "https://github.com/razzeee/script.trakt"
+    },
+    {
+      "addon_id": "service.tvtunes",
+      "name": "TVTunes",
+      "kind": "atmosphere",
+      "summary": "Optional soundtrack and video themes while browsing compatible Kodi libraries.",
+      "install_source": "findit_mirror",
+      "verified_kodi": "21",
+      "verified_version": "2.1.5",
+      "source_url": "https://github.com/latts9923/service.tvtunes",
+      "upstream_repository": "https://holybid.com/kodi/lattsrepo/master/omega/"
+    }
+  ]
+}

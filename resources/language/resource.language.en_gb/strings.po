@@ -390,8 +390,28 @@ msgid "Cast"
 msgstr "Cast"
 
 msgctxt "#30400"
-msgid "Trakt Watch Progress"
-msgstr "Trakt Watch Progress"
+msgid "Built-in Trakt (legacy)"
+msgstr "Built-in Trakt (legacy)"
+
+msgctxt "#30600"
+msgid "Integrations"
+msgstr "Integrations"
+
+msgctxt "#30601"
+msgid "Open Find It integrations"
+msgstr "Open Find It integrations"
+
+msgctxt "#30602"
+msgid "Install or configure official Trakt"
+msgstr "Install or configure official Trakt"
+
+msgctxt "#30603"
+msgid "Install or configure IPTV Simple Client"
+msgstr "Install or configure IPTV Simple Client"
+
+msgctxt "#30604"
+msgid "Install or configure TVTunes"
+msgstr "Install or configure TVTunes"
 
 msgctxt "#30401"
 msgid "Trakt client ID"

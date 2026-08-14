@@ -31,7 +31,10 @@ to what each configured manifest actually supports.
 - Browse Movies, Shows, Anime, Discover, Lists, Genres and Providers.
 - Search compatible catalogues concurrently with conservative deduplication.
 - Use cinematic metadata, seasons, episodes, trailers, artwork and cast views.
-- Resume locally or optionally scrobble Find It playback progress to Trakt.
+- Resume locally and install Kodi's official Trakt scrobbler from a curated
+  integrations hub; Find It's built-in scrobbler remains a legacy option.
+- Install or configure IPTV Simple Client and TVTunes from the same remote-safe
+  integrations screen.
 - Export persistent `.strm` and `.nfo` libraries with optional local artwork.
 - Keep Popular and Trending libraries refreshed with safe, bounded automation.
 - Continue browsing from cached data when a remote service is temporarily down.
@@ -62,7 +65,7 @@ add-on and optional skin.
 
 ### Direct ZIP
 
-1. Download `plugin.video.findit-1.2.5.zip` from the
+1. Download `plugin.video.findit-1.3.0.zip` from the
    [latest release](https://github.com/Find-it-Media/find-it-kodi-video-plugin/releases/latest).
 2. In Kodi, open **Add-ons → Install from zip file**.
 3. Select the downloaded ZIP.
@@ -114,6 +117,14 @@ private viewing profile:
 
 ## Trakt progress
 
+The recommended setup is **Find It → Integrations → Trakt**. This asks Kodi to
+install the official `script.trakt` service from Kodi's own repository, then
+opens its settings on later visits. Find It's small local resume record still
+powers Continue Watching for plug-in streams.
+
+The built-in Find It scrobbler described below is retained for compatibility,
+is disabled by default, and should not be enabled alongside official Trakt.
+
 The optional Trakt integration is deliberately narrow: it reports playback
 progress for content started through Find It. It does not import or modify your
 lists, ratings, collection, watchlist or historic plays.
@@ -151,7 +162,7 @@ Read [SECURITY.md](SECURITY.md) before reporting a sensitive issue.
 ```bash
 python3 -m unittest discover -s tests -v
 python3 tools/build_zip.py
-unzip -t dist/plugin.video.findit-1.2.5.zip
+unzip -t dist/plugin.video.findit-1.3.0.zip
 ```
 
 The project keeps parsing, models, cache policy, search and URL construction

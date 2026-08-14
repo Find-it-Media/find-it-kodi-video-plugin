@@ -189,6 +189,30 @@
                 </setting>
             </group>
         </category>
+        <category id="integrations" label="30600">
+            <group id="integrations.general">
+                <setting id="integration_hub" type="action" label="30601">
+                    <level>0</level>
+                    <data>ActivateWindow(Videos,plugin://plugin.video.findit/?action=integrations,return)</data>
+                    <control type="button" format="action"><close>true</close></control>
+                </setting>
+                <setting id="official_trakt" type="action" label="30602">
+                    <level>0</level>
+                    <data>RunPlugin(plugin://plugin.video.findit/?action=integration_action&amp;addon_id=script.trakt)</data>
+                    <control type="button" format="action"><close>true</close></control>
+                </setting>
+                <setting id="iptv_simple" type="action" label="30603">
+                    <level>0</level>
+                    <data>RunPlugin(plugin://plugin.video.findit/?action=integration_action&amp;addon_id=pvr.iptvsimple)</data>
+                    <control type="button" format="action"><close>true</close></control>
+                </setting>
+                <setting id="tv_tunes" type="action" label="30604">
+                    <level>0</level>
+                    <data>RunPlugin(plugin://plugin.video.findit/?action=integration_action&amp;addon_id=service.tvtunes)</data>
+                    <control type="button" format="action"><close>true</close></control>
+                </setting>
+            </group>
+        </category>
         <category id="trakt" label="30400">
             <group id="trakt.general">
                 <setting id="trakt_client_id" type="string" label="30401">

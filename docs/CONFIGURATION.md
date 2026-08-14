@@ -26,6 +26,15 @@ web pages are deliberately not resolved.
 
 ## Trakt progress
 
+The recommended path is **Settings → Integrations → Install or configure
+official Trakt**. Kodi's `script.trakt` add-on then owns authorization,
+scrobbling, watched-state synchronisation, and updates. Find It's private local
+resume store still powers its Continue Watching shelves.
+
+The built-in integration below is retained for compatibility and is labelled
+legacy. Leave it disabled when the official Trakt service is active to avoid
+duplicate scrobbles.
+
 Trakt integration is opt-in and limited to playback progress. Supply credentials
 for your own Trakt API application, complete device authorization, and then
 enable scrobbling. The resulting OAuth token is stored in the Kodi profile and
