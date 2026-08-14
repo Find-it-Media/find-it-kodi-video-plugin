@@ -171,6 +171,7 @@ class RouterSmokeTests(unittest.TestCase):
             # must no longer be able to disable the project's layout.
             "force_wall_view": "false",
         }
+        self.settings = settings
 
         class FakeAddon:
             def getAddonInfo(inner_self, key):
@@ -309,6 +310,23 @@ class RouterSmokeTests(unittest.TestCase):
             {"action": "home_feed", "type": "movie", "feed": "trending"}
         )
         self.assertEqual([], missing)
+
+    def test_unconfigured_skin_feeds_finish_without_failed_directories(self):
+        self.settings["manifest_url"] = ""
+        self.settings["manifest_url_2"] = ""
+        self.settings["manifest_url_3"] = ""
+
+        self.assertEqual([], self.dispatch(
+            {"action": "home_feed", "type": "movie", "feed": "trending"}
+        ))
+        setup = self.dispatch({"action": "media_root", "type": "series"})
+        self.assertEqual(
+            ["Set at least one manifest URL to begin.", "Settings"],
+            [item.label for _, item, _ in setup],
+        )
+        self.assertEqual([], self.dispatch({"action": "genres", "type": "movie"}))
+        self.assertEqual([], self.dispatch({"action": "genres", "type": "series"}))
+        self.assertEqual([], self.dispatch({"action": "providers"}))
 
     def test_home_recent_omits_clear_and_empty_state_items(self):
         self.dispatch({"action": "metadata", "type": "movie", "id": "tt1"})

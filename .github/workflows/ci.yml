@@ -17,6 +17,8 @@ jobs:
           python-version: "3.11"
       - name: Run tests
         run: python3 -m unittest discover -s tests -v
+      - name: Verify private-core export manifest
+        run: python3 tools/check_public_export.py
       - name: Build Kodi archive
         run: python3 tools/build_zip.py
       - name: Validate archive

@@ -305,6 +305,28 @@
                 </setting>
             </group>
         </category>
+        <category id="enrichment" label="30600">
+            <group id="enrichment.general">
+                <setting id="metadata_enrichment" type="boolean" label="30601">
+                    <level>1</level><default>false</default><control type="toggle" />
+                </setting>
+                <setting id="enrichment_limit" type="integer" label="30602">
+                    <level>1</level><default>20</default>
+                    <constraints><minimum>1</minimum><maximum>100</maximum></constraints>
+                    <control type="spinner" format="integer" />
+                </setting>
+                <setting id="enrichment_recent_days" type="integer" label="30603">
+                    <level>1</level><default>14</default>
+                    <constraints><minimum>1</minimum><maximum>90</maximum></constraints>
+                    <control type="spinner" format="integer" />
+                </setting>
+                <setting id="enrichment_interval_hours" type="integer" label="30604">
+                    <level>1</level><default>24</default>
+                    <constraints><minimum>1</minimum><maximum>168</maximum></constraints>
+                    <control type="spinner" format="integer" />
+                </setting>
+            </group>
+        </category>
         <category id="debug" label="30040">
             <group id="debug.general">
                 <setting id="debug_logging" type="boolean" label="30041">

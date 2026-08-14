@@ -10,8 +10,8 @@ from xml.etree import ElementTree
 
 ROOT = Path(__file__).resolve().parents[1]
 PACKAGE_NAME = "plugin.video.findit"
-EXCLUDED_PARTS = {".git", ".github", ".venv", "__pycache__", ".pytest_cache", "build", "dist", "tools", "tests", "docs"}
-EXCLUDED_NAMES = {"PLAN.md", "TASKS.md", ".gitignore"}
+PACKAGE_FILES = ("addon.py", "addon.xml", "service.py")
+PACKAGE_DIRS = ("resources",)
 
 
 def validate() -> str:
@@ -29,11 +29,12 @@ def validate() -> str:
 
 
 def package_files():
-    for path in sorted(ROOT.rglob("*")):
+    paths = [ROOT / name for name in PACKAGE_FILES]
+    for directory in PACKAGE_DIRS:
+        paths.extend(path for path in (ROOT / directory).rglob("*") if path.is_file())
+    for path in sorted(paths):
         relative = path.relative_to(ROOT)
-        if not path.is_file() or any(part in EXCLUDED_PARTS for part in relative.parts):
-            continue
-        if path.name in EXCLUDED_NAMES or path.suffix in {".pyc", ".zip"}:
+        if "__pycache__" in relative.parts or path.suffix in {".pyc", ".zip"}:
             continue
         yield path, relative
 

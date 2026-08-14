@@ -3,7 +3,7 @@
 ## Requirements
 
 - Python 3 compatible with the selected Kodi runtime.
-- Kodi Matrix or newer for the initial compatibility target.
+- Kodi 21 (Omega), the supported and release-tested compatibility target.
 - Standard-library SQLite and HTTP unless a small Kodi-compatible dependency is
   proven necessary.
 

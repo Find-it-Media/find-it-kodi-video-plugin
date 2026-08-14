@@ -87,6 +87,24 @@ def run():
     xbmc.log("[Find It] background service started", xbmc.LOGINFO)
     started = time.monotonic()
     next_library_check = started + 15
+    next_enrichment_check = started + 60
+    enrichment_cancel = threading.Event()
+    enrichment_thread = None
+
+    def enrich():
+        from resources.lib.enrichment import run_enrichment
+
+        try:
+            result = run_enrichment(settings, enrichment_cancel.is_set)
+            xbmc.log(
+                "[Find It] metadata enrichment finished: attempted={}, succeeded={}, failed={}, skipped={}, cancelled={}".format(
+                    result.attempted, result.succeeded, result.failed, result.skipped, result.cancelled
+                ),
+                xbmc.LOGINFO,
+            )
+        except Exception as exc:
+            xbmc.log("[Find It] metadata enrichment failed: {}".format(exc), xbmc.LOGWARNING)
+
     while not monitor.abortRequested():
         if monitor.waitForAbort(1):
             break
@@ -104,6 +122,19 @@ def run():
                     xbmc.executebuiltin(
                         "RunPlugin(plugin://plugin.video.findit/?action=library_auto_export&auto=1)"
                     )
+        if now >= next_enrichment_check:
+            next_enrichment_check = now + 300
+            if settings.metadata_enrichment and (enrichment_thread is None or not enrichment_thread.is_alive()):
+                from resources.lib.enrichment import enrichment_due
+
+                if enrichment_due(settings):
+                    enrichment_cancel.clear()
+                    enrichment_thread = threading.Thread(target=enrich, daemon=True)
+                    enrichment_thread.start()
+                    xbmc.log("[Find It] metadata enrichment scheduled", xbmc.LOGINFO)
+    enrichment_cancel.set()
+    if enrichment_thread is not None and enrichment_thread.is_alive():
+        enrichment_thread.join(timeout=settings.timeout + 2)
     xbmc.log("[Find It] background service stopped", xbmc.LOGINFO)
     del player
 

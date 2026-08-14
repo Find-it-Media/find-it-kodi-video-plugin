@@ -278,7 +278,6 @@ class MediaRepository:
     def clear_recent(self) -> None:
         with self.database.transaction() as connection:
             connection.execute("DELETE FROM recent_items")
-
     def most_recommended(
         self, media_type: str = "", minimum_catalogs: int = 2, limit: int = 100
     ) -> List[dict]:
@@ -438,3 +437,57 @@ class MediaRepository:
                 )
             except Exception:
                 continue
+
+
+class EnrichmentRepository:
+    """Bounded candidate selection and restart-safe enrichment run state."""
+
+    def __init__(self, database: Database, clock=system_now):
+        self.database = database
+        self.clock = clock
+
+    def candidates(self, limit: int = 20, recent_days: int = 14) -> List[dict]:
+        cutoff = self.clock() - max(1, int(recent_days)) * 86400
+        rows = self.database.connection.execute(
+            "SELECT source_id,media_type,upstream_id,MAX(priority) AS priority,MAX(touched) AS touched FROM ("
+            "SELECT source_id,media_type,upstream_id,3 AS priority,viewed_at AS touched FROM recent_items "
+            "UNION ALL SELECT source_id,media_type,upstream_id,2 AS priority,added_at AS touched FROM favourites "
+            "UNION ALL SELECT m.profile_id,mi.media_type,mi.upstream_id,1 AS priority,mi.last_seen AS touched "
+            "FROM item_catalog_membership m JOIN media_index mi ON mi.item_key=m.item_key WHERE mi.last_seen>=?"
+            ") GROUP BY source_id,media_type,upstream_id "
+            "ORDER BY priority DESC,touched DESC LIMIT ?",
+            (cutoff, min(100, max(1, int(limit)))),
+        ).fetchall()
+        return [dict(row) for row in rows]
+
+    def status(self) -> dict:
+        row = self.database.connection.execute(
+            "SELECT status,last_started,last_finished,attempted,succeeded,failed "
+            "FROM enrichment_state WHERE id=1"
+        ).fetchone()
+        return dict(row) if row else {
+            "status": "idle", "last_started": 0, "last_finished": 0,
+            "attempted": 0, "succeeded": 0, "failed": 0,
+        }
+
+    def due(self, interval_hours: int, stale_running_seconds: int = 3600) -> bool:
+        state = self.status()
+        now = self.clock()
+        if state["status"] == "running":
+            return now - state["last_started"] >= stale_running_seconds
+        anchor = state["last_finished"] or state["last_started"]
+        return not anchor or now - anchor >= max(1, int(interval_hours)) * 3600
+
+    def start(self) -> None:
+        with self.database.transaction() as connection:
+            connection.execute(
+                "UPDATE enrichment_state SET status='running',last_started=?,attempted=0,succeeded=0,failed=0 WHERE id=1",
+                (self.clock(),),
+            )
+
+    def finish(self, status: str, attempted: int, succeeded: int, failed: int) -> None:
+        with self.database.transaction() as connection:
+            connection.execute(
+                "UPDATE enrichment_state SET status=?,last_finished=?,attempted=?,succeeded=?,failed=? WHERE id=1",
+                (status, self.clock(), attempted, succeeded, failed),
+            )

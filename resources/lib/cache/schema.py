@@ -1,6 +1,6 @@
 """Versioned SQLite schema."""
 
-SCHEMA_VERSION = 3
+SCHEMA_VERSION = 4
 
 MIGRATIONS = {
     1: """
@@ -125,5 +125,17 @@ MIGRATIONS = {
             pinned INTEGER NOT NULL DEFAULT 0,
             PRIMARY KEY (profile_id, catalog_key)
         );
+    """,
+    4: """
+        CREATE TABLE IF NOT EXISTS enrichment_state (
+            id INTEGER PRIMARY KEY CHECK (id = 1),
+            status TEXT NOT NULL,
+            last_started INTEGER NOT NULL DEFAULT 0,
+            last_finished INTEGER NOT NULL DEFAULT 0,
+            attempted INTEGER NOT NULL DEFAULT 0,
+            succeeded INTEGER NOT NULL DEFAULT 0,
+            failed INTEGER NOT NULL DEFAULT 0
+        );
+        INSERT OR IGNORE INTO enrichment_state(id,status) VALUES (1,'idle');
     """,
 }

@@ -18,13 +18,26 @@ class Database:
             Path(self.path).parent.mkdir(parents=True, exist_ok=True)
         self.connection = sqlite3.connect(self.path, check_same_thread=False)
         self.connection.row_factory = sqlite3.Row
+        self.connection.execute("PRAGMA busy_timeout = 15000")
         self.connection.execute("PRAGMA foreign_keys = ON")
-        self.connection.execute("PRAGMA journal_mode = WAL")
         self.migrate()
+        try:
+            self.connection.execute("PRAGMA journal_mode = WAL")
+        except sqlite3.OperationalError as exc:
+            # Another newly launched widget may already hold the migration
+            # lock. WAL is an optimisation; the schema transaction above is
+            # the correctness boundary and a later connection will enable it.
+            if "locked" not in str(exc).casefold():
+                raise
 
     def migrate(self) -> None:
         with self._lock:
             try:
+                # Kodi can start every home-screen widget at once. Each widget
+                # runs the add-on in its own process, so serialize first-run
+                # migrations at the SQLite boundary and re-read the version
+                # only after the write lock has been acquired.
+                self.connection.execute("BEGIN IMMEDIATE")
                 exists = self.connection.execute(
                     "SELECT 1 FROM sqlite_master WHERE type='table' AND name='schema_version'"
                 ).fetchone()
@@ -35,7 +48,9 @@ class Database:
                 if current > SCHEMA_VERSION:
                     raise CacheError("Database schema is newer than this add-on")
                 for version in range(current + 1, SCHEMA_VERSION + 1):
-                    self.connection.executescript(MIGRATIONS[version])
+                    for statement in MIGRATIONS[version].split(";"):
+                        if statement.strip():
+                            self.connection.execute(statement)
                     self.connection.execute("DELETE FROM schema_version")
                     self.connection.execute(
                         "INSERT INTO schema_version(version) VALUES (?)", (version,)
