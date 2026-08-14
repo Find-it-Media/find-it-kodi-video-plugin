@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Find-it-Media/find-it-kodi-repository/releases/download/v1.0.2/repository.findit-1.0.2.zip"><strong>Install the Find It repository</strong></a>
+  <a href="https://github.com/Find-it-Media/find-it-kodi-repository/releases/download/v1.1.1/repository.findit-1.1.1.zip"><strong>Install the Find It repository</strong></a>
   · <a href="https://github.com/Find-it-Media/find-it-kodi-video-plugin/releases/latest">Direct add-on ZIP</a>
   · <a href="docs/CONFIGURATION.md">Configuration</a>
   · <a href="SECURITY.md">Security</a>
@@ -33,8 +33,9 @@ to what each configured manifest actually supports.
 - Use cinematic metadata, seasons, episodes, trailers, artwork and cast views.
 - Resume locally and install Kodi's official Trakt scrobbler from a curated
   integrations hub; Find It's built-in scrobbler remains a legacy option.
-- Install or configure IPTV Simple Client and TVTunes from the same remote-safe
-  integrations screen.
+- Install or configure IPTV Simple Client, TVTunes, and TheIntroDB from the
+  same remote-safe integrations screen. TheIntroDB can skip intros, recaps,
+  credits, and previews when playback exposes a TMDb or IMDb ID.
 - Export persistent `.strm` and `.nfo` libraries with optional local artwork.
 - Keep Popular and Trending libraries refreshed with safe, bounded automation.
 - Continue browsing from cached data when a remote service is temporarily down.
@@ -60,12 +61,12 @@ Install the Find It repository ZIP once, then install **Find It** from that
 repository. Kodi can subsequently discover new versions of both the video
 add-on and optional skin.
 
-**[Download the Find It Repository ZIP](https://github.com/Find-it-Media/find-it-kodi-repository/releases/download/v1.0.2/repository.findit-1.0.2.zip)**
+**[Download the Find It Repository ZIP](https://github.com/Find-it-Media/find-it-kodi-repository/releases/download/v1.1.1/repository.findit-1.1.1.zip)**
 · [View its source and verification details](https://github.com/Find-it-Media/find-it-kodi-repository)
 
 ### Direct ZIP
 
-1. Download `plugin.video.findit-1.3.0.zip` from the
+1. Download `plugin.video.findit-1.3.1.zip` from the
    [latest release](https://github.com/Find-it-Media/find-it-kodi-video-plugin/releases/latest).
 2. In Kodi, open **Add-ons → Install from zip file**.
 3. Select the downloaded ZIP.

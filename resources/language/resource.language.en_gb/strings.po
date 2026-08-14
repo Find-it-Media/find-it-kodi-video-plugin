@@ -413,6 +413,10 @@ msgctxt "#30604"
 msgid "Install or configure TVTunes"
 msgstr "Install or configure TVTunes"
 
+msgctxt "#30605"
+msgid "Install or configure TheIntroDB"
+msgstr "Install or configure TheIntroDB"
+
 msgctxt "#30401"
 msgid "Trakt client ID"
 msgstr "Trakt client ID"

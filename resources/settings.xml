@@ -211,6 +211,11 @@
                     <data>RunPlugin(plugin://plugin.video.findit/?action=integration_action&amp;addon_id=service.tvtunes)</data>
                     <control type="button" format="action"><close>true</close></control>
                 </setting>
+                <setting id="theintrodb" type="action" label="30605">
+                    <level>0</level>
+                    <data>RunPlugin(plugin://plugin.video.findit/?action=integration_action&amp;addon_id=plugin.video.tidb)</data>
+                    <control type="button" format="action"><close>true</close></control>
+                </setting>
             </group>
         </category>
         <category id="trakt" label="30400">

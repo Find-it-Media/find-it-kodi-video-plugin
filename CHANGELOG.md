@@ -3,6 +3,13 @@
 All notable changes to Find It will be documented here once implementation
 begins.
 
+## 1.3.1 - 2026-08-14
+
+- Added TheIntroDB 1.8.0 to the curated integrations hub for optional intro,
+  recap, credits, and preview skipping.
+- Recorded its upstream source, Kodi compatibility, update feed, exact package
+  identity, and opt-out anonymous usage-reporting behaviour.
+
 ## 1.3.0 - 2026-08-14
 
 - Added a curated integrations hub with safe install/configure handoffs for
